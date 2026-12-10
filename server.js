@@ -6,7 +6,7 @@ const db = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "",
-    database: "db_discoteca",
+    database: "db_geekstore",
 })
 
 db.connect((erro) => {
@@ -17,88 +17,79 @@ db.connect((erro) => {
     }
 })
 
-// Listar jogos
-const mostrarJogos = (req, res) => {
-    const sql = `SELECT id, titulo, categoria, descricao, marca, quantidade,
-                        data_lancamento, condicao, imagem_url, preco
-                 FROM jogos`
+
+const mostrarProdutos = (req, res) => {
+    const sql = "SELECT id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro FROM produtos"
 
     db.query(sql, (erro, resultados) => {
-        if (erro) return res.status(500).send("Erro ao consultar o BD")
+        if (erro) {
+            return res.status(500).send("Erro ao mostrar produtos")
+        }
+
         res.send(resultados)
     })
 }
 
-// Cadastrar jogo
-const novoJogo = (req, res) => {
-    const { titulo, categoria, descricao, marca, quantidade, data_lancamento, condicao, imagem, preco } = req.body
 
-    if (!titulo || !categoria || !descricao || !condicao || !imagem || !preco) {
-        return res.status(400).send("Erro: Preencha todos os campos obrigatórios")
+const novoProduto = (req, res) => {
+    const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro } = req.body
+
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lançamento && condicao && destaque && data_cadastro) {
+        const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro]
+
+        db.query(sql, valores, (erro, resultado) => {
+            if (erro) {
+                return res.status(500).send("Erro ao inserir produto")
+            }
+
+            res.send("Produto cadastrado com sucesso")
+        })
+    } else {
+        res.status(400).send("Erro: Preencha todos os campos")
     }
-
-    const sql = `INSERT INTO jogos
-                 (titulo, categoria, descricao, marca, quantidade, data_lancamento, condicao, imagem_url, preco)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-
-    const valores = [
-        titulo, categoria, descricao, marca || null,
-        quantidade || 0, data_lancamento || null, condicao, imagem, preco
-    ]
-
-    db.query(sql, valores, (erro) => {
-        if (erro) {
-            console.error(erro)
-            return res.status(500).send("Erro ao inserir jogo")
-        }
-        res.send("Jogo cadastrado com sucesso")
-    })
 }
 
-// Atualizar jogo
-const atualizarJogo = (req, res) => {
+
+const atualizarProduto = (req, res) => {
     const { id } = req.params
-    const { titulo, categoria, descricao, marca, quantidade, data_lancamento, condicao, imagem, preco } = req.body
+    const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro } = req.body
 
-    if (!titulo || !categoria || !descricao || !condicao || !imagem || !preco) {
-        return res.status(400).send("Erro: Preencha todos os campos obrigatórios")
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lançamento && condicao && destaque && data_cadastro) {
+        const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lançamento = ?, condicao = ?, destaque = ?, data_cadastro = ? WHERE id = ?"
+        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lançamento, condicao, destaque, data_cadastro, id]
+
+        db.query(sql, valores, (erro, resultado) => {
+            if (erro) {
+                return res.status(500).send("Erro ao atualizar produto")
+
+            } else {
+
+                res.send("Produto atualizado com sucesso")
+
+            }
+        })
+    } else {
+        res.status(400).send("Erro: Preencha todos os campos")
     }
-
-    const sql = `UPDATE jogos SET
-                 titulo = ?, categoria = ?, descricao = ?, marca = ?, quantidade = ?,
-                 data_lancamento = ?, condicao = ?, imagem_url = ?, preco = ?
-                 WHERE id = ?`
-
-    const valores = [
-        titulo, categoria, descricao, marca || null,
-        quantidade || 0, data_lancamento || null, condicao, imagem, preco, id
-    ]
-
-    db.query(sql, valores, (erro, resultado) => {
-        if (erro) {
-            console.error(erro)
-            return res.status(500).send("Erro ao atualizar jogo")
-        }
-        if (resultado.affectedRows === 0) {
-            return res.status(404).send("Jogo não encontrado")
-        }
-        res.send("Jogo atualizado com sucesso")
-    })
 }
 
-// Deletar jogo
-const deletarJogo = (req, res) => {
+
+const deletarProduto = (req, res) => {
     const { id } = req.params
-    const sql = "DELETE FROM jogos WHERE id = ?"
+    const sql = "DELETE FROM produtos WHERE id = ?"
 
     db.query(sql, [id], (erro, resultado) => {
-        if (erro) return res.status(500).send("Erro ao deletar jogo")
-        if (resultado.affectedRows === 0) {
-            return res.status(404).send("Jogo não encontrado")
+        if (erro) {
+            return res.status(500).send("Erro ao deletar produto")
+        } else {
+
+            res.send("Produto deletado com sucesso")
+            
         }
-        res.send("Jogo deletado com sucesso")
     })
 }
+
 
 const app = express()
 
@@ -108,11 +99,11 @@ app.use(express.urlencoded({ extended: true }))
 
 const porta = 3000
 
-app.get("/listar", mostrarJogos)
-app.post("/cadastrar", novoJogo)
-app.put("/atualizar/:id", atualizarJogo)
-app.delete("/deletar/:id", deletarJogo)
+app.get("/listar", mostrarProdutos)
+app.post("/cadastrar", novoProduto)
+app.put("/atualizar/:id", atualizarProduto)
+app.delete("/deletar/:id", deletarProduto)
 
 app.listen(porta, () => {
-    console.log(`Servidor rodando (alegria) porta ${porta}`)
+    console.log(`Servidor rodando (alegria) porta http://localhost:${porta}`)
 })
