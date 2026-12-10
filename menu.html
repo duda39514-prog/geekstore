@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Games</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <header>
+        <div class="head">
+        <h1 style="font-size: 25px"> Pixels à venda👾 </h1>
+        <p style="font-size:15px"> Encontre o seu jogo ideal!</p>
+        </div>
+        <div class="inicio">
+        <a href="menu.html"><button id="menu" type="button" style="font-size: 10px;">Menu</button></a>
+        <a href="sobre.html"><button id="sobre" type="button" style="font-size: 10px;">Sobre nós</button></a>
+        <a href="contato.html"><button id="sobre" type="button" style="font-size: 10px;">Contato</button></a>
+    </div>
+    </header>
+    <main class="container">
+        <div class="titulo-secao">
+            <div>
+                <h2 style="font-size: 25px"> Nosso catalogo </h2>
+                <p style="font-size:15px"> Conheça os jogos disponíveis </p>
+            </div>
+            <button id="btnCadastrar" type="button">Cadastrar Jogo</button>
+        </div>
+        <section id="listarJogos" class="listar-discos">
+            <p id="mensagemVazia"> Nenhum jogo cadastrado </p>
+        </section>
+    </main>
+    <dialog id="modalCadastro">
+        <h2>Novo Jogo</h2>
+        <form id="formGame">
+           <label for="titulo">Nome do jogo</label>
+<input type="text" id="titulo" name="titulo" required>
+
+<label for="categoria">Categoria</label>
+<select id="categoria" name="categoria" required>
+  <option value="">Selecione...</option>
+  <option value="acao">Ação</option>
+  <option value="aventura">Aventura</option>
+  <option value="rpg">RPG</option>
+  <option value="esporte">Esporte</option>
+  <option value="estrategia">Estratégia</option>
+</select>
+
+<label for="descricao">Descrição</label>
+<textarea id="descricao" name="descricao" rows="4" required></textarea>
+
+<label for="marca">Marca</label>
+<input type="text" id="marca" name="marca">
+
+<label for="quantidade">Quantidade em estoque</label>
+<input type="number" id="quantidade" name="quantidade" min="0">
+
+<label for="data">Data de lançamento</label>
+<input type="date" id="data" name="data">
+
+<fieldset class="condicao">
+  <legend>Condição</legend>
+
+  <label><input type="radio" name="condicao" value="novo" required> Novo</label>
+  <label><input type="radio" name="condicao" value="usado"> Usado</label>
+  <label><input type="radio" name="condicao" value="digital"> Chave digital</label>
+</fieldset>
+
+<label for="imagem">URL da capa do jogo</label>
+<input type="url" id="imagem" name="imagem" placeholder="https://jogo.com/capa.jpg" required>
+
+<label for="preco">Preço (R$)</label>
+<input type="number" id="preco" name="preco" min="0.01" step="0.01" required>
+
+            <div class="acoes">
+                <button type="button" id="btnCancelar" class="cancelar">Cancelar</button>
+                <button type="submit">Salvar jogo</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="script.js"></script>
+    <section class="como-comprar">
+  <h2>Como comprar seu jogo</h2>
+
+  <ol class="passos">
+    <li>
+      <span class="numero">1</span>
+      <div>
+        <h3>Escolha o jogo</h3>
+        <p>Navegue pelo catálogo ou use a busca e o filtro de categorias pra achar o título que você quer.</p>
+      </div>
+    </li>
+    <li>
+      <span class="numero">2</span>
+      <div>
+        <h3>Clique em "Comprar"</h3>
+        <p>Na página do jogo você vê a descrição, o preço e a plataforma antes de fechar o pedido.</p>
+      </div>
+    </li>
+    <li>
+      <span class="numero">3</span>
+      <div>
+        <h3>Informe seu e-mail</h3>
+        <p>É pra lá que vai a chave de ativação, então confira se está escrito certinho.</p>
+      </div>
+    </li>
+    <li>
+      <span class="numero">4</span>
+      <div>
+        <h3>Pague com segurança</h3>
+        <p>Pix, cartão de crédito ou boleto, direto na página de pagamento. Nenhum dado do seu cartão fica salvo no site.</p>
+      </div>
+    </li>
+    <li>
+      <span class="numero">5</span>
+      <div>
+        <h3>Receba a chave na hora</h3>
+        <p>Assim que o pagamento é aprovado, o código de ativação chega no seu e-mail em poucos minutos.</p>
+      </div>
+    </li>
+    <li>
+      <span class="numero">6</span>
+      <div>
+        <h3>Ative e jogue</h3>
+        <p>Abra a plataforma indicada (Steam, Epic ou a que o jogo usar), resgate a chave e comece a jogar.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="aviso">
+    <h3>Antes de comprar</h3>
+    <ul>
+      <li><strong>Confira a plataforma</strong> — cada jogo mostra onde a chave é ativada.</li>
+      <li><strong>Guarde o e-mail de confirmação</strong> — é seu comprovante e onde fica a chave.</li>
+      <li><strong>Não recebeu em 30 minutos?</strong> Fale com a gente pelo e-mail de suporte; resolvemos rapidinho.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

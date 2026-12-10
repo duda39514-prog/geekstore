@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('dd778c4c4f1968ac198b490a0ef8dbe4.gif');
+    background-size: cover;
+
+}
+
+.site {
+    background-image: url('fundo.gif');
+    margin: 100px auto; 
+    padding: 250px 150px;
+    background-repeat: no-repeat;
+    background-size: cover; 
+    background-position: center;
+    border-radius: 30px;
+    border: 2px solid rgb(252, 255, 47);
+    width: 1000px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+@font-face {
+    font-family: 'ArcadeClassic';
+    src: url(ARCADECLASSIC.TTF) format('Truetype');
+
+}
+
+.retro-title {
+  font-family: 'ArcadeClassic', Courier, monospace;
+  font-size: 70px;
+  color: #ffcc00; 
+  text-transform: uppercase;
+  
+  
+  text-shadow: 
+    4px 4px 0px #e60000,  
+    -2px -2px 0px #000, 
+    2px -2px 0px #000, 
+    -2px  2px 0px #000, 
+    2px  2px 0px #000;    
+}
+
+.retro-btn {
+    font-family: 'ArcadeClassic', Courier, monospace;
+  background-color: #ffcc00; 
+  color: #1a1a1a;
+  font-size: 18px;
+  padding: 14px 28px;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  box-shadow: 
+    -4px 0 0 0 #000,
+    4px 0 0 0 #000,
+    0 -4px 0 0 #000,
+    0 4px 0 0 #000,
+    -8px 4px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+
+.retro-btn:hover {
+  background-color: #fff1a8;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 
+    -2px 0 0 0 #000,
+    2px 0 0 0 #000,
+    0 -2px 0 0 #000,
+    0 2px 0 0 #000,
+    -4px 2px 0 0 rgba(0, 0, 0, 0.3);
+}
