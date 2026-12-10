@@ -250,14 +250,13 @@ button.cancelar:hover {
 
 
 dialog {
+  margin: auto;
   background: #12121c;
   color: #E2E8F0;
   border: 2px solid #00F5D4;
   border-radius: 12px;
   padding: 28px;
   width: min(480px, 90vw);
-  max-height: 85vh;
-  overflow-y: auto;
   box-shadow: 0 0 30px rgba(0, 245, 212, 0.3);
 }
 
@@ -334,9 +333,6 @@ form textarea {
   margin-top: 28px;
 }
 
-/* ============================================
-   8. COMO COMPRAR
-   ============================================ */
 .como-comprar {
   max-width: 820px;
   margin: 0 auto;
